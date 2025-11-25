@@ -10,24 +10,22 @@
       "use": "@vercel/python"
     }
   ],
-  "routes": [
-    {
-      "src": "/api/signals",
-      "dest": "/api/signals.py"
-    },
-    {
-      "src": "/api/stats",
-      "dest": "/api/stats.py"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/public/$1"
-    }
-  ],
   "rewrites": [
+    {
+      "source": "/api/signals",
+      "destination": "/api/signals.py"
+    },
+    {
+      "source": "/api/stats",
+      "destination": "/api/stats.py"
+    },
     {
       "source": "/",
       "destination": "/public/index.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/public/$1"
     }
   ]
 }
